@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: equipment-rag-api
+  labels:
+    app: equipment-rag-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: equipment-rag-api
+  template:
+    metadata:
+      labels:
+        app: equipment-rag-api
+    spec:
+      containers:
+        - name: api
+          image: equipment-rag-api:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: EMBEDDING_PROVIDER
+              value: "tfidf"
+            - name: LLM_PROVIDER
+              value: "none"
+          envFrom:
+            - secretRef:
+                name: equipment-rag-api-secrets
+                optional: true
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"

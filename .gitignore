@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+data/equipment.db
+data/faiss.index
+data/faiss_meta.json
+.pytest_cache/
+tests/_tmp_test_data/
+venv/
+.venv/
+*.egg-info/

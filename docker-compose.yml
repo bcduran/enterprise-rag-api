@@ -1,0 +1,17 @@
+version: "3.9"
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - EMBEDDING_PROVIDER=tfidf
+      - LLM_PROVIDER=none
+      # Uncomment to enable real LLM answers / embeddings:
+      # - LLM_PROVIDER=openai
+      # - OPENAI_API_KEY=${OPENAI_API_KEY}
+      # - EMBEDDING_PROVIDER=openai
+    volumes:
+      - ./data:/app/data
