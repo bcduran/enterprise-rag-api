@@ -2,7 +2,7 @@
 
 An AI-driven data understanding layer for energy-infrastructure maintenance records: it turns a conventional SQL repository into an AI-accessible knowledge layer with semantic search, natural-language querying, and pluggable LLM providers.
 
-The dataset is a synthetic maintenance log for switchgear, circuit breakers, transformers, and PLCs — typical assets in a substation / energy-infrastructure environment.
+The dataset is a synthetic maintenance log for switchgear, circuit breakers, transformers, and PLCs, typical assets in a substation / energy-infrastructure environment.
 
 ## What it does
 
